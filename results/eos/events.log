@@ -1,0 +1,7 @@
+2026-12-20T09:19:56Z start generate.sh
+2026-12-20T09:20:21Z podman --connection podman-machine-default kill hw-exp-eos-streams-1 (>= 1000 sent)
+2026-12-20T09:20:37Z podman --connection podman-machine-default start hw-exp-eos-streams-1
+2026-12-20T09:21:45Z podman --connection podman-machine-default kill hw-exp-eos-streams-1 (>= 5000 sent)
+2026-12-20T09:22:00Z podman --connection podman-machine-default start hw-exp-eos-streams-1
+2026-12-20T09:23:06Z generate.sh finished
+2026-12-20T09:23:08Z lag=0

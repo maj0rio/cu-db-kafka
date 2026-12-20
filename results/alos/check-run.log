@@ -1,0 +1,55 @@
+[4m>>>> Executing external compose provider "/opt/homebrew/bin/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0m→ Настройки топиков
+  Topic: transfers  PartitionCount: 6  ReplicationFactor: 3  Configs: min.insync.replicas=2,cleanup.policy=delete,retention.ms=-1,retention.bytes=-1
+  Topic: alos.ledger  PartitionCount: 6  ReplicationFactor: 3  Configs: min.insync.replicas=2,cleanup.policy=delete,retention.ms=-1,retention.bytes=-1
+  Topic: alos.balances  PartitionCount: 6  ReplicationFactor: 3  Configs: min.insync.replicas=2,cleanup.policy=compact,retention.ms=-1,retention.bytes=-1
+  Topic: alos.duplicates  PartitionCount: 6  ReplicationFactor: 3  Configs: min.insync.replicas=2,cleanup.policy=delete,retention.ms=-1,retention.bytes=-1
+→ Читаю alos.ledger (read_committed)
+  записей: 16000
+→ Читаю alos.ledger (read_uncommitted)
+  записей: 16000
+→ Читаю alos.balances (read_committed)
+  записей: 16692
+→ Читаю alos.duplicates (read_committed)
+  записей: 1351
+
+Результаты для префикса alos (чтение read_committed)
+
+Проводки (alos.ledger)
+  записей: 16000, ожидалось 16000
+  записей при read_uncommitted: 16000 (из отменённых транзакций: 0)
+  переводов верно: 8000 из 8000
+  без проводок: 0, с одной проводкой: 0, с лишними: 0, с неверными: 0
+  неизвестных идентификаторов: 0, строк не по формату: 0
+
+Балансы (alos.balances)
+  записей: 16692, счетов: 201 из 201, сумма последних балансов: 4980
+  счетов с балансом не как в эталоне: 103, лишних счетов: 0
+
+Дубли (alos.duplicates)
+  записей: 1351, поставщик прислал: 949, лишних: 402, пропущенных: 0
+
+Примеры расхождений
+  балансы:
+    a001: ожидалось 20387, получено 23817
+    a003: ожидалось 13296, получено 12552
+    a006: ожидалось 24037, получено 24578
+    a008: ожидалось 20174, получено 19655
+    a009: ожидалось 16165, получено 16562
+  дубли:
+    tx-04559: отбраковано 1, поставщик прислал дублей 0
+    tx-04230: отбраковано 1, поставщик прислал дублей 0
+    tx-00720: отбраковано 1, поставщик прислал дублей 0
+    tx-04270: отбраковано 1, поставщик прислал дублей 0
+    tx-04231: отбраковано 3, поставщик прислал дублей 1
+
+Проверки
+  ✓ C1  каждый перевод – ровно две верные проводки
+  ✗ C2  сумма балансов равна 0
+  ✗ C3  балансы совпадают с эталоном
+  ✗ C4  отбракованы ровно дубли поставщика
+
+Сохранено: results/alos/check.txt (дампы топиков – в results/alos/)
+
+Error: executing /opt/homebrew/bin/docker-compose -p hw-exp-alos -f compose.yaml -f compose.experiments.yaml --profile streams run --rm -T --no-deps tools check.sh alos: exit status 1

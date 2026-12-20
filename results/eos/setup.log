@@ -1,0 +1,32 @@
+[4m>>>> Executing external compose provider "/opt/homebrew/bin/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0m[2026-12-20 09:18:35,180] WARN Couldn't resolve server kafka-1:9092 from bootstrap.servers as DNS resolution failed for kafka-1 (org.apache.kafka.clients.ClientUtils)
+[2026-12-20 09:18:35,213] WARN Couldn't resolve server kafka-2:9092 from bootstrap.servers as DNS resolution failed for kafka-2 (org.apache.kafka.clients.ClientUtils)
+[2026-12-20 09:18:35,244] WARN Couldn't resolve server kafka-3:9092 from bootstrap.servers as DNS resolution failed for kafka-3 (org.apache.kafka.clients.ClientUtils)
+Failed to create new KafkaAdminClient
+org.apache.kafka.common.KafkaException: Failed to create new KafkaAdminClient
+	at org.apache.kafka.clients.admin.KafkaAdminClient.createInternal(KafkaAdminClient.java:573)
+	at org.apache.kafka.clients.admin.KafkaAdminClient.createInternal(KafkaAdminClient.java:518)
+	at org.apache.kafka.clients.admin.Admin.create(Admin.java:134)
+	at org.apache.kafka.tools.TopicCommand$TopicService.<init>(TopicCommand.java:429)
+	at org.apache.kafka.tools.TopicCommand.execute(TopicCommand.java:101)
+	at org.apache.kafka.tools.TopicCommand.mainNoExit(TopicCommand.java:90)
+	at org.apache.kafka.tools.TopicCommand.main(TopicCommand.java:85)
+Caused by: org.apache.kafka.common.config.ConfigException: No resolvable bootstrap urls given in bootstrap.servers
+	at org.apache.kafka.clients.ClientUtils.parseAndValidateAddresses(ClientUtils.java:104)
+	at org.apache.kafka.clients.ClientUtils.parseAndValidateAddresses(ClientUtils.java:63)
+	at org.apache.kafka.clients.admin.internals.AdminBootstrapAddresses.fromConfig(AdminBootstrapAddresses.java:72)
+	at org.apache.kafka.clients.admin.KafkaAdminClient.createInternal(KafkaAdminClient.java:537)
+	... 6 more
+
+
+Error: executing /opt/homebrew/bin/docker-compose -p hw-exp-eos -f compose.yaml -f compose.experiments.yaml run --rm -T --no-deps tools create-topics.sh eos: exit status 1
+[4m>>>> Executing external compose provider "/opt/homebrew/bin/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0mCreated topic transfers.
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+Created topic eos.ledger.
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+Created topic eos.duplicates.
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+Created topic eos.balances.
